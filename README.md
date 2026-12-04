@@ -24,6 +24,8 @@ Busque estes marcadores no `index.html`:
 | `E-MAIL` | rodapé | Incluir o e-mail quando existir |
 | `HORÁRIOS` | seção Localização e JSON-LD | Colocar só o horário em que ela atende |
 | `GOOGLE` | botão comentado e `sameAs` | Colar o link do perfil certo |
+| `FORMAÇÃO` | seção Sobre e JSON-LD | Graduação, pós e cursos reais |
+| `FAQ` | JSON-LD | Manter igual às perguntas da página |
 | `DOMÍNIO` | comentário no `<head>` | Já está `vitoriazanoni.com.br` |
 
 O horário público da Clínica Ideal não foi usado de propósito. Ela atende em sala no local e o horário dela pode ser outro. Enquanto isso, a página diz que o atendimento é com hora marcada.
@@ -48,13 +50,13 @@ No rodapé, no comentário `E-MAIL`, acrescente por exemplo:
 <a href="mailto:contato@vitoriazanoni.com.br">contato@vitoriazanoni.com.br</a>
 ```
 
-No JSON-LD do tipo `Dentist`, pode entrar também `"email": "contato@vitoriazanoni.com.br"`.
+No JSON-LD, dentro do nó `Dentist`, pode entrar também `"email": "contato@vitoriazanoni.com.br"`.
 
 ### Horários
 
 Troque o parágrafo `#horarios`. Exemplo de texto visível: `Segunda a sexta, das 08h às 18h`.
 
-No primeiro bloco `application/ld+json`, dentro do objeto `Dentist`, acrescente (ajuste os dias e as horas):
+No bloco `application/ld+json`, dentro do nó `Dentist` do `@graph`, acrescente (ajuste os dias e as horas):
 
 ```json
 "openingHoursSpecification": [
@@ -67,10 +69,40 @@ No primeiro bloco `application/ld+json`, dentro do objeto `Dentist`, acrescente 
 ]
 ```
 
+### Formação
+
+Na seção Sobre há uma lista comentada com o marcador `FORMAÇÃO`. Preencha com a formação real (graduação, universidade, ano, pós-graduações e cursos) e remova o comentário.
+
+Repita os mesmos dados no nó `Person` do JSON-LD:
+
+```json
+"alumniOf": {
+  "@type": "CollegeOrUniversity",
+  "name": "Nome da universidade"
+},
+```
+
+E acrescente um item em `hasCredential` para cada pós-graduação:
+
+```json
+{
+  "@type": "EducationalOccupationalCredential",
+  "name": "Pós-graduação em ...",
+  "credentialCategory": "Pós-graduação",
+  "recognizedBy": { "@type": "CollegeOrUniversity", "name": "Instituição" }
+}
+```
+
+Só use "especialista" ou "ortodontista" no site se a especialidade estiver registrada no CRO-PR. Sem esse registro, o texto continua falando em "ortodontia" e "atendimento em ...".
+
+### Perguntas frequentes
+
+As perguntas da seção "Perguntas frequentes" estão repetidas no JSON-LD, em `mainEntity` do nó `WebPage`/`FAQPage`. Ao editar, adicionar ou remover uma pergunta, faça o mesmo nos dois lugares, com o texto idêntico. Os textos de tratamentos e dúvidas são informativos e devem ser revisados pela Dra. Vitória antes da publicação.
+
 ### Google Maps / avaliações
 
 1. Apague o comentário `GOOGLE` na primeira dobra e coloque o link real no `href` do botão "Ver avaliações no Google".
-2. Inclua a mesma URL no array `sameAs` do JSON-LD, ao lado do Instagram.
+2. Inclua a mesma URL no array `sameAs` do nó `Dentist` no JSON-LD, ao lado do Instagram.
 
 ### Domínio
 
@@ -127,6 +159,19 @@ O endereço canônico é sem `www`. O `www` deve cair no mesmo site.
 
 O perfil da empresa no Google (ficha do Maps) é separado deste site. Quando a ficha estiver ativa, use o mesmo nome, o mesmo telefone `(44) 99886-2014` e o mesmo endereço: Av. José Custódio de Oliveira, 1764 - Centro, Campo Mourão - PR.
 
+Depois de publicado, teste a página no [Rich Results Test](https://search.google.com/test/rich-results) e no [Schema Markup Validator](https://validator.schema.org/).
+
+## SEO fora do site
+
+Para buscas como "dentista em Campo Mourão", o Google mostra primeiro o mapa com três resultados. Quem aparece ali depende mais da ficha no Google do que do site. Em ordem de impacto:
+
+1. **Perfil da Empresa no Google**: crie a ficha como profissional individual (ela atende dentro da Clínica Ideal). Nome: `Dra. Vitória Zanoni`, sem palavras-chave extras. Categoria principal `Dentista`; cadastre cada tratamento em Serviços; site `https://vitoriazanoni.com.br/`; telefone e endereço idênticos aos do site. Adicione fotos reais do consultório e da Dra. Vitória.
+2. **Avaliações**: depois de cada atendimento, envie pelo WhatsApp o link curto de avaliação da ficha. Responda todas, inclusive as negativas, sem expor dados de saúde do paciente.
+3. **Mesmos dados em todo lugar**: nome, endereço e telefone escritos do mesmo jeito em Doctoralia, Bing Places, Apple Business Connect (Apple Maps), Facebook e no site da Clínica Ideal.
+4. **Links**: peça à Clínica Ideal um link para este site. Coloque o site na bio do Instagram no lugar de agregadores de links.
+5. **Fotos**: troque o retrato provisório pela foto profissional (veja a seção Foto) e use fotos do consultório na ficha do Google. Antes e depois de pacientes seguem as regras do CFO.
+6. **Medição**: acompanhe impressões, cliques e posições no Search Console e as ligações, rotas e cliques no site no painel da ficha do Google. Se instalar Google Analytics, inclua aviso de cookies por causa da LGPD.
+
 ## Texto e ética
 
 O site fala sempre em **atendimento na Clínica Ideal**. Ela não é apresentada como proprietária da clínica.
@@ -141,3 +186,4 @@ Ao editar textos, mantenha o tom informativo do Código de Ética Odontológica 
 - `robots.txt` e `sitemap.xml`
 - `CNAME` — domínio no GitHub Pages
 - `favicon.svg` e `assets/` — ícones, retrato e imagem de compartilhamento
+- `assets/fonts/` — fontes Cormorant Garamond e Outfit (licença OFL), hospedadas no próprio site
