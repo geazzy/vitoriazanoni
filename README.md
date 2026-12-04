@@ -181,7 +181,7 @@ Ao editar textos, mantenha o tom informativo do Código de Ética Odontológica 
 ## Arquivos
 
 - `index.html` — página
-- `styles.css` — estilo
+- `styles.css` — estilo. Ao alterar este arquivo, aumente o número em `styles.css?v=` no `index.html` e no `404.html`, para o navegador não usar a versão antiga em cache
 - `404.html` — página inexistente
 - `robots.txt` e `sitemap.xml`
 - `CNAME` — domínio no GitHub Pages
