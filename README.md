@@ -40,7 +40,7 @@ O texto alternativo já descreve a Dra. Vitória. Só altere se a imagem deixar 
 
 A imagem de compartilhamento (WhatsApp e Instagram) é `assets/og-cover.jpg`, em 1200×630. Troque o arquivo se quiser a foto nesse cartão e mantenha o mesmo nome.
 
-Enquanto a foto não entra, o site mostra um monograma VZ no vinho da identidade.
+Enquanto a foto não entra, o site mostra o monograma VZ em rosa-framboesa (`#B04476`), a mesma cor do botão principal de agendamento.
 
 ### E-mail
 

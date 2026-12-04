@@ -29,15 +29,16 @@
   --bg: #faf8f6;
   --paper: #ffffff;
   --ink: #1f1e1e;
-  --muted: #4a4543;
-  --line: #e7e0da;
-  --wine: #5b1f2a;
-  --wine-deep: #451822;
-  --wine-footer: #3e1820;
-  --soft: #f6eeeb;
+  --accent: #b04476;
+  --accent-strong: #90345f;
+  --accent-light: #df9dbb;
+  --soft: #faedf3;
+  --line: #e8dce2;
+  --control-line: #a18392;
+  --accent-wash: rgba(176, 68, 118, 0.06);
   --serif: "Cormorant Garamond", "Iowan Old Style", Palatino, Georgia, serif;
   --sans: Outfit, "Segoe UI", sans-serif;
-  --shadow: 0 18px 50px rgba(91, 31, 42, 0.06);
+  --shadow: 0 18px 50px var(--accent-wash);
   --wrap: 1080px;
 }
 
@@ -62,7 +63,7 @@ body {
   line-height: 1.6;
   color: var(--ink);
   background:
-    radial-gradient(900px 420px at 50% -120px, rgba(91, 31, 42, 0.06), transparent 70%),
+    radial-gradient(900px 420px at 50% -120px, var(--accent-wash), transparent 70%),
     var(--bg);
 }
 
@@ -95,12 +96,12 @@ a {
 }
 
 ::selection {
-  background: var(--wine);
-  color: #fff;
+  background: var(--accent);
+  color: var(--paper);
 }
 
 :focus-visible {
-  outline: 2px solid var(--wine);
+  outline: 2px solid var(--accent-strong);
   outline-offset: 3px;
 }
 
@@ -110,8 +111,8 @@ a {
   top: -48px;
   z-index: 5;
   padding: 10px 14px;
-  background: var(--wine);
-  color: #fff;
+  background: var(--accent);
+  color: var(--paper);
   text-decoration: none;
 }
 
@@ -121,7 +122,7 @@ a {
 
 .topbar {
   height: 4px;
-  background: linear-gradient(90deg, #2c1015, #5b1f2a 42%, #8a4450);
+  background: linear-gradient(90deg, var(--accent-strong), var(--accent) 42%, var(--accent-light));
 }
 
 .site-nav ul {
@@ -138,7 +139,7 @@ a {
   display: inline-flex;
   align-items: center;
   min-height: 44px;
-  color: var(--wine);
+  color: var(--accent);
   text-decoration: none;
   text-underline-offset: 3px;
 }
@@ -154,7 +155,7 @@ a {
 
 .eyebrow,
 .kicker {
-  color: var(--wine);
+  color: var(--accent);
   font-size: 0.75rem;
   font-weight: 600;
   letter-spacing: 0.14em;
@@ -197,8 +198,8 @@ a {
   margin: 8px;
   border-radius: 50%;
   box-shadow:
-    0 0 0 6px #fff,
-    0 0 0 7px var(--wine);
+    0 0 0 6px var(--paper),
+    0 0 0 7px var(--accent);
 }
 
 .portrait img,
@@ -216,7 +217,7 @@ a {
 .monogram {
   display: grid;
   place-items: center;
-  background: var(--wine);
+  background: var(--accent);
   color: var(--bg);
   font-family: var(--serif);
   font-size: 2.4rem;
@@ -247,7 +248,7 @@ h1 {
   font-weight: 500;
   line-height: 1.45;
   letter-spacing: 0;
-  color: var(--wine);
+  color: var(--accent);
 }
 
 .lead {
@@ -298,29 +299,29 @@ h1 {
 }
 
 .btn-primary {
-  background: var(--wine);
-  color: #fff;
+  background: var(--accent);
+  color: var(--paper);
 }
 
 .btn-primary:hover {
-  background: var(--wine-deep);
+  background: var(--accent-strong);
 }
 
 .btn-ghost {
   background: var(--paper);
-  border-color: #e3dbd6;
+  border-color: var(--control-line);
   color: var(--ink);
 }
 
 .btn-ghost:hover {
-  background: #fcfaf9;
-  border-color: var(--wine);
-  color: var(--wine);
+  background: var(--soft);
+  border-color: var(--accent-strong);
+  color: var(--accent-strong);
 }
 
 .social,
 .phone-line a {
-  color: var(--wine);
+  color: var(--accent);
   font-weight: 600;
   text-underline-offset: 3px;
 }
@@ -394,7 +395,7 @@ h1 {
 }
 
 .credentials li::marker {
-  color: var(--wine);
+  color: var(--accent);
 }
 
 .cards {
@@ -414,11 +415,11 @@ h1 {
 }
 
 .card:hover {
-  border-color: #cdb8b4;
+  border-color: var(--accent-light);
 }
 
-.idx {
-  color: var(--wine);
+.card .idx {
+  color: var(--accent);
   font-family: var(--serif);
   font-size: 1.35rem;
   letter-spacing: 0.06em;
@@ -432,16 +433,12 @@ h1 {
   letter-spacing: -0.02em;
 }
 
-.card p {
-  color: var(--ink);
-}
-
 .card-link {
   display: inline-flex;
   align-items: center;
   min-height: 48px;
   margin-top: auto;
-  color: var(--wine);
+  color: var(--accent);
   font-size: 0.98rem;
   font-weight: 600;
   text-underline-offset: 3px;
@@ -460,7 +457,7 @@ h1 {
   display: inline-flex;
   align-items: center;
   min-height: 48px;
-  color: var(--wine);
+  color: var(--accent);
   font-weight: 600;
   text-underline-offset: 3px;
 }
@@ -511,7 +508,7 @@ h1 {
 .plus::after {
   content: "";
   position: absolute;
-  background: var(--wine);
+  background: var(--accent);
 }
 
 .plus::before {
@@ -555,7 +552,7 @@ details[open] .plus::after {
 }
 
 .facts dt {
-  color: var(--wine);
+  color: var(--accent);
   font-size: 0.75rem;
   font-weight: 600;
   letter-spacing: 0.14em;
@@ -563,7 +560,7 @@ details[open] .plus::after {
 }
 
 .facts a {
-  color: var(--wine);
+  color: var(--accent);
   font-weight: 600;
   text-underline-offset: 3px;
 }
@@ -595,8 +592,8 @@ details[open] .plus::after {
 
 .site-footer {
   padding: 48px 0 calc(28px + env(safe-area-inset-bottom));
-  background: var(--wine-footer);
-  color: var(--bg);
+  background: var(--soft);
+  color: var(--ink);
 }
 
 .footer-grid {
@@ -625,6 +622,7 @@ details[open] .plus::after {
 }
 
 .site-footer a {
+  color: var(--accent);
   text-underline-offset: 3px;
 }
 
@@ -642,7 +640,7 @@ details[open] .plus::after {
   max-width: 78ch;
   margin-top: 28px;
   padding-top: 16px;
-  border-top: 1px solid rgba(250, 248, 246, 0.28);
+  border-top: 1px solid var(--line);
   font-size: 0.875rem;
   line-height: 1.5;
 }
