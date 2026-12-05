@@ -241,7 +241,6 @@ h1 {
 
 .h1-role {
   display: block;
-  max-width: 34ch;
   margin: 12px auto 0;
   font-family: var(--sans);
   font-size: 0.95rem;
@@ -252,7 +251,6 @@ h1 {
 }
 
 .lead {
-  max-width: min(30ch, 100%);
   margin: 12px auto 0;
   font-family: var(--serif);
   font-size: 1.28rem;
@@ -365,8 +363,13 @@ h1 {
 }
 
 .section-intro,
-.prose p {
-  max-width: 62ch;
+.prose p,
+.card p,
+.faq details p,
+.credentials li,
+.ethics {
+  hyphens: auto;
+  text-align: justify;
 }
 
 .section-intro {
@@ -389,7 +392,6 @@ h1 {
 .credentials {
   display: grid;
   gap: 6px;
-  max-width: 62ch;
   padding-left: 1.2em;
   list-style: disc;
 }
@@ -493,7 +495,6 @@ h1 {
 }
 
 .faq details p {
-  max-width: 65ch;
   padding: 0 0 16px;
 }
 
@@ -637,7 +638,6 @@ details[open] .plus::after {
 }
 
 .ethics {
-  max-width: 78ch;
   margin-top: 28px;
   padding-top: 16px;
   border-top: 1px solid var(--line);
@@ -695,11 +695,10 @@ details[open] .plus::after {
 
   .hero-sheet {
     display: grid;
-    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-columns: 168px minmax(0, 1fr) 168px;
     grid-template-areas:
-      "photo identity"
-      "actions actions";
-    column-gap: 36px;
+      "photo identity .";
+    column-gap: 28px;
     row-gap: 26px;
     align-items: center;
     padding: 40px 48px 36px;
@@ -712,16 +711,19 @@ details[open] .plus::after {
   .portrait {
     grid-area: photo;
     justify-self: center;
+    margin: 0;
   }
 
   .identity {
     grid-area: identity;
-    align-items: flex-start;
-    text-align: left;
+    align-items: center;
+    justify-self: center;
+    width: min(520px, 100%);
+    text-align: center;
   }
 
   .actions {
-    grid-area: actions;
+    grid-column: 1 / -1;
     justify-self: center;
   }
 
@@ -734,16 +736,6 @@ details[open] .plus::after {
 
   .monogram {
     font-size: 3.2rem;
-  }
-
-  .h1-role,
-  .lead {
-    margin-left: 0;
-    margin-right: 0;
-  }
-
-  .h1-role {
-    max-width: 42ch;
   }
 
   .section {
